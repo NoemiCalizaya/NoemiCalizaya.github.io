@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noemi Calizaya portfolio</title>
+<meta name="description" content="Portfolio of Noemi Isabel Calizaya Uño: agentic QA automation with Claude Code and Playwright MCP, backend and web projects.">
+<meta name="claude:search" content="A personal engineering portfolio for an agentic QA and backend engineer. It shows an AI-agent testing pipeline drawn as a loop of stages, release and performance testing results as bars, and backend and web projects as cards with links to their code. Similar to a developer portfolio or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#121826,#e9edf7);--mute:light-dark(#4a5570,#a9b3cc);--band:#0b1f4b;--bandink:#ffffff;--panel:light-dark(#f3f5fa,#0f1a3a);--line:light-dark(#d9deea,#22305a);--acc:#e0115f;--acc2:light-dark(#e0115f,#ff4f8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,6vw,52px);font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700;margin-bottom:8px}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 10px}
+a{color:var(--acc2)}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:var(--bandink);padding:10px max(5vw,16px)}
+nav .in{display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+nav a{color:#fff;text-decoration:none;font-weight:500;padding:8px 0;flex:none}
+nav b{font-family:"Red Hat Display";margin-right:auto;flex:none}
+header{background:var(--band);color:var(--bandink)}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.role{font-size:20px;color:#c9d4f2;margin:10px 0 16px}
+.lead{font-size:17px;color:#e6ebf8;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cta a,.cta span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;font-weight:700;text-decoration:none}
+.cta a{background:var(--acc);color:#fff}
+.cta span{border:1.5px solid #5a6ea3;color:#fff;font-weight:500}
+.cta a.ghost{background:#fff;color:#0b1f4b}
+.card .links{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 4px;font-weight:700}
+.card .links a{min-height:32px;display:inline-flex;align-items:center}
+.loop svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:#b7c3e6;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:8px;overflow:hidden;margin:22px 0 26px}
+.stats div{background:var(--bg);padding:18px}
+.stats b{display:block;font-family:"Red Hat Display";font-size:38px;line-height:1;color:var(--acc2)}
+.stats span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.panel{background:var(--panel);border-radius:10px;padding:22px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);margin:0 6px 6px 0;color:var(--mute)}
+.bars{margin:12px 0}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.bar i{display:block;height:16px;border-radius:3px;background:var(--band)}
+:root[data-theme=dark] .bar i{background:#5c7bd9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:#5c7bd9}}
+.bar i.hot{background:var(--acc)}
+.bar em{font-style:normal;text-align:right;font-weight:700}
+.tiers{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.tiers div{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.tiers b{flex:none;width:6.5em;font-family:"Red Hat Display"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column}
+.card .where{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.card .tags{margin-top:auto;padding-top:8px}
+.tl{margin-top:16px}
+.tl div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.tl span{color:var(--mute);font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:16px}
+footer{background:var(--band);color:#dfe6f7}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+
+<nav><div class="in"><b>Noemi Calizaya</b><a href="#agentic-qa">Agentic QA</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Noemi Isabel Calizaya Uño</h1>
+      <div class="role">Systems Engineer · Agentic QA automation · Backend (Java, Node.js, Python)</div>
+      <p class="lead">I build AI-agent workflows that plan, explore, automate and verify software. At AssureSoft I designed a Claude Code pipeline, with custom skills, subagents and Playwright MCP servers, that runs the whole software testing life cycle. I also led QA for a production release.</p>
+      <div class="cta"><a href="#agentic-qa">See the pipeline</a><a class="ghost" href="https://github.com/NoemiCalizaya">GitHub</a><a class="ghost" href="https://www.linkedin.com/in/noemi-calizaya-642098406">LinkedIn</a><span>calizayanoemiisabel@gmail.com</span><span>Bolivia · open to Cochabamba on-site</span></div>
+    </div>
+    <div class="loop">
+      <svg id="loop" viewBox="0 0 560 420" role="img" aria-label="Agentic testing loop: plan, explore, automate, execute, report bug, retest, regression, orchestrated by Claude Code with Playwright MCP"></svg>
+      <div class="cap">The STLC loop my agents run: each stage is a Claude Code skill.</div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="agentic-qa">
+  <div class="in">
+    <h2>An agentic QA pipeline built with Claude Code</h2>
+    <p style="max-width:70ch;color:var(--mute)">AssureSoft internship, Oct–Dec 2026, on an internal IT asset inventory platform. Each phase of testing became a reusable skill. Subagents run test batches and retests in parallel, and three Playwright MCP servers let the agent explore staging in a real browser.</p>
+    <div class="stats">
+      <div><b>13</b><span>custom Claude Code skills</span></div>
+      <div><b>4</b><span>subagents for exploring, verifying, running tests and retests</span></div>
+      <div><b>3</b><span>Playwright MCP servers in parallel</span></div>
+      <div><b>103</b><span>Playwright specs in TypeScript (80 API, 23 UI)</span></div>
+      <div><b>27</b><span>user-story test plans with ISTQB techniques</span></div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>Release 1.1.0: QA Release Lead</h3>
+        <p style="color:var(--mute);margin-top:6px">The release added multi-country support, Google Sheets sync and role permissions. I scoped testing by production risk:</p>
+        <div class="tiers">
+          <div><b style="color:var(--acc2)">Critical</b>Sheets sync, column mapping, item codes</div>
+          <div><b>High</b>Role permissions, moving items between countries</div>
+          <div><b>Medium</b>Subcategory catalogue per country</div>
+          <div><b style="color:var(--mute)">Deferred</b>Cosmetic and free-text fields</div>
+        </div>
+        <div class="bars">
+          <div class="bar"><span>Passed</span><i style="width:82%"></i><em>46</em></div>
+          <div class="bar"><span>Data issues</span><i style="width:4%"></i><em>2</em></div>
+          <div class="bar"><span>Blocked</span><i style="width:14%"></i><em>8</em></div>
+        </div>
+        <p><b>Result: 0 product regressions across 12 features → Go.</b> The 2 failures were missing test data, not bugs, and were documented as known debt.</p>
+      </div>
+      <div class="panel">
+        <h3>Volume test: Google Sheets sync</h3>
+        <p style="color:var(--mute);margin-top:6px">4,000 rows from a deterministic generator, mixing new, changed and invalid rows (12 error types). Measured on the API with Playwright.</p>
+        <div class="bars" id="perf"></div>
+        <p><b>1,920 items synced, 0 failures.</b> Preview time varied 2× between runs, and there was no progress indicator. I recommended optimizing before data volume grows, and restored the staging data afterwards.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">The code belongs to AssureSoft and is not public. The figures come from my release closure and performance reports.</p>
+  </div>
+</section>
+
+<section class="band" id="projects" style="background:var(--panel)">
+  <div class="in">
+    <h2>Other projects</h2>
+    <p style="color:var(--mute)">Selected repositories from <a href="https://github.com/NoemiCalizaya">github.com/NoemiCalizaya</a>.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="in">
+    <h2>Experience</h2>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="band" id="skills" style="background:var(--panel)">
+  <div class="in">
+    <h2>Skills</h2>
+    <div class="skills" id="sk"></div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="in">
+    <div>
+      <h2 style="color:#fff">Let's talk</h2>
+      <p>calizayanoemiisabel@gmail.com · Potosí, Bolivia</p>
+      <p><a href="https://github.com/NoemiCalizaya" style="color:#fff">GitHub</a> · <a href="https://www.linkedin.com/in/noemi-calizaya-642098406" style="color:#fff">LinkedIn</a></p>
+    </div>
+    <p style="max-width:44ch">B.Sc. Systems Engineering, Universidad Autónoma Tomás Frías. Spanish native, English intermediate.</p>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const st=['Plan','Explore','Automate','Execute','Report bug','Retest','Regression'];
+const svg=document.getElementById('loop');
+const cx=280,cy=210,r=160;
+let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8ea2d6"/></marker></defs>';
+s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2a3f78" stroke-width="18"/>`;
+const pts=st.map((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/st.length;return [cx+r*Math.cos(a),cy+r*Math.sin(a),t]});
+pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];const a1=-Math.PI/2+i*2*Math.PI/st.length+0.3,a2=-Math.PI/2+(i+1)*2*Math.PI/st.length-0.3;
+s+=`<path d="M${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)} A${r} ${r} 0 0 1 ${cx+r*Math.cos(a2)} ${cy+r*Math.sin(a2)}" fill="none" stroke="#8ea2d6" stroke-width="2.5" marker-end="url(#ah)"/>`});
+pts.forEach(([x,y,t],i)=>{const w=t.length*8.6+30;const hot=i===4;
+s+=`<g><rect x="${x-w/2+3}" y="${y-17+4}" width="${w}" height="34" rx="17" fill="#050d22" opacity=".45"/><rect x="${x-w/2}" y="${y-17}" width="${w}" height="34" rx="17" fill="${hot?'#e0115f':'#ffffff'}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-weight="700" font-size="15" fill="${hot?'#fff':'#0b1f4b'}">${esc(t)}</text></g>`});
+s+=`<circle cx="${cx}" cy="${cy}" r="86" fill="#13285e"/><circle cx="${cx}" cy="${cy}" r="86" fill="none" stroke="#3d58a3" stroke-width="1.5"/>`;
+s+=`<text x="${cx}" y="${cy-14}" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-weight="800" font-size="22" fill="#fff">Claude Code</text>`;
+s+=`<text x="${cx}" y="${cy+12}" text-anchor="middle" font-family="Red Hat Text, sans-serif" font-size="14" fill="#c9d4f2">skills · subagents · hooks</text>`;
+s+=`<text x="${cx}" y="${cy+34}" text-anchor="middle" font-family="Red Hat Text, sans-serif" font-size="14" fill="#ff8fb7">Playwright MCP ×3</text>`;
+svg.innerHTML=s;
+
+const perf=[['Preview run 1',27.1],['Preview run 2',53.4],['Preview run 3',56.3],['Preview run 4',41.3],['Preview run 5',26.0],['Full sync',93,1]];
+document.getElementById('perf').innerHTML=perf.map(([l,v,h])=>`<div class="bar"><span>${esc(l)}</span><i class="${h?'hot':''}" style="width:${(v/93*100).toFixed(1)}%"></i><em>${String(v).replace('.0','')} s</em></div>`).join('');
+
+const gh='https://github.com/NoemiCalizaya/';
+const cards=[
+ ['Bolivia weather app','Personal project, 2026','7-day forecast and current weather for the 9 departmental capitals of Bolivia, from the Open-Meteo API. Unit tests with Vitest and React Testing Library; deployed on Vercel.',['React 19','TypeScript','Vite','Tailwind CSS','Vitest'],[['Code',gh+'weather_webApp']]],
+ ['Product inventory system','Personal project, 2026','Products, purchases, sales, batches and stock movements as microservices, plus a monolithic demo. Database migrations with Flyway and service-to-service calls with OpenFeign.',['Java 17','Spring Boot 3','JPA','Flyway','OpenFeign','PostgreSQL','Docker Compose'],[['Code',gh+'product-inventory-system']]],
+ ['Sales system','Personal project, 2026','Full-stack sales system: an Angular front end and a REST API built with ASP.NET Core 8.',['Angular','C#','ASP.NET Core 8'],[['Front end',gh+'AppSistemaVenta'],['API',gh+'SistemaVenta.API']]],
+ ['Banking microservices','Banco BISA · BISA Developer School, 2025','REST microservices with service discovery, centralized config and declarative HTTP clients, containerized with Docker. Also wrote and ran web and mobile test cases, API tests and performance tests.',['Java','Spring Boot','Eureka','Feign','PostgreSQL','Docker','Selenium','Appium','JMeter'],[]],
+ ['Vehicle-to-driver assignment system','Gobierno Autónomo Departamental de Potosí, 2023','Web system the institution uses to assign vehicles to drivers. I did requirements analysis, built the backend and front end, and ran functional tests.',['Python','Django REST Framework','PostgreSQL','JavaScript'],[]],
+ ['React e-commerce','Personal project','Store front with catalogue, product modal, cart (Context API), login and registration, and an admin product form. Atomic-design components and a Playwright end-to-end test.',['React','Vite','React Router','Tailwind CSS','Playwright'],[['Code',gh+'ecommerce']]]
+];
+document.getElementById('cards').innerHTML=cards.map(([t,w,d,tg,ln])=>`<div class="card"><h3>${esc(t)}</h3><div class="where">${esc(w)}</div><p>${esc(d)}</p>${ln.length?`<div class="links">${ln.map(([l,u])=>`<a href="${esc(u)}">${esc(l)} ↗</a>`).join('')}</div>`:''}<div class="tags">${tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+const tl=[
+ ['Oct–Dec 2026','QA Automation Intern (Agentic QA), AssureSoft Bolivia','240 hours. Agentic STLC pipeline, QA Release Lead for v1.1.0, volume testing.'],
+ ['Feb–May 2025','QA Tester & Backend Developer, Banco BISA','BISA Developer School: Spring Boot microservices, test automation, SQL data validation on DB2 and SQL Server.'],
+ ['Mar–Aug 2023','Software Development Intern, Gobierno Autónomo Departamental de Potosí','Django web system and process automation.'],
+ ['Mar–Jul 2023','Teaching Assistant, Programming Techniques II (Java), UATF','Java OOP, lambdas and Streams; mentored students.']
+];
+document.getElementById('tl').innerHTML=tl.map(([d,r,x])=>`<div><span>${esc(d)}</span><div><b>${esc(r)}</b><br><span>${esc(x)}</span></div></div>`).join('');
+
+const sk=[
+ ['AI-assisted development',['Claude Code','Custom skills','Subagents','Hooks','MCP servers','Playwright MCP']],
+ ['Languages & frameworks',['TypeScript','JavaScript','Node.js','Java','Spring Boot','C#','ASP.NET Core','Python','Django','React','Angular','Tailwind CSS']],
+ ['Testing',['Playwright Test','Vitest','React Testing Library','Postman / Newman','Selenium','Katalon','Appium','JMeter','ISTQB test design']],
+ ['Data & tools',['MySQL','PostgreSQL','SQL Server','DB2','MongoDB','Git','GitHub','Docker','Scrum']]
+];
+document.getElementById('sk').innerHTML=sk.map(([h,l])=>`<div><h3 style="font-size:18px;margin-bottom:10px">${esc(h)}</h3>${l.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>
