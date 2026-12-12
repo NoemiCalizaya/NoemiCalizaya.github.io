@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noemi Calizaya portfolio</title>
-<meta name="description" content="Portfolio of Noemi Isabel Calizaya Uño: agentic QA automation with Claude Code and Playwright MCP, backend and web projects.">
-<meta name="claude:search" content="A personal engineering portfolio for an agentic QA and backend engineer. It shows an AI-agent testing pipeline drawn as a loop of stages, release and performance testing results as bars, and backend and web projects as cards with links to their code. Similar to a developer portfolio or online resume.">
+<meta name="description" content="Portfolio of Noemi Isabel Calizaya Uño: software built with Claude Code agents, QA automation with Playwright, backend and web projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
 <style>
@@ -46,16 +45,11 @@ header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .panel{background:var(--panel);border-radius:10px;padding:22px}
 .tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);margin:0 6px 6px 0;color:var(--mute)}
-.bars{margin:12px 0}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
-.bar i{display:block;height:16px;border-radius:3px;background:var(--band)}
-:root[data-theme=dark] .bar i{background:#5c7bd9}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:#5c7bd9}}
-.bar i.hot{background:var(--acc)}
-.bar em{font-style:normal;text-align:right;font-weight:700}
 .tiers{display:flex;flex-direction:column;gap:6px;margin:12px 0}
 .tiers div{display:flex;gap:10px;align-items:baseline;font-size:15px}
 .tiers b{flex:none;width:6.5em;font-family:"Red Hat Display"}
+.team b{width:7.2em}
+.plain{margin:10px 0 0;padding-left:20px}.plain li{margin:6px 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
 .card{border:1.5px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column}
 .card .where{font-size:14px;color:var(--mute);margin:4px 0 10px}
@@ -66,65 +60,89 @@ header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:16px}
 footer{background:var(--band);color:#dfe6f7}
 footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
-.note{font-size:13px;color:var(--mute)}
 @media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head>
 <body>
 
-<nav><div class="in"><b>Noemi Calizaya</b><a href="#agentic-qa">Agentic QA</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="in"><b>Noemi Calizaya</b><a href="#lucky-manager">Lucky Manager</a><a href="#qa">QA</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band">
   <div class="in">
     <div>
       <h1>Noemi Isabel Calizaya Uño</h1>
-      <div class="role">Systems Engineer · Agentic QA automation · Backend (Java, Node.js, Python)</div>
-      <p class="lead">I build AI-agent workflows that plan, explore, automate and verify software. At AssureSoft I designed a Claude Code pipeline, with custom skills, subagents and Playwright MCP servers, that runs the whole software testing life cycle. I also led QA for a production release.</p>
-      <div class="cta"><a href="#agentic-qa">See the pipeline</a><a class="ghost" href="https://github.com/NoemiCalizaya">GitHub</a><a class="ghost" href="https://www.linkedin.com/in/noemi-calizaya-642098406">LinkedIn</a><span>calizayanoemiisabel@gmail.com</span><span>Bolivia · open to Cochabamba on-site</span></div>
+      <div class="role">Systems Engineer · AI-agent development · QA automation · Backend (Java, Node.js, Python)</div>
+      <p class="lead">I build software with teams of AI agents and check it like a tester. My latest project, Lucky Manager, is developed with four Claude Code agents that plan, implement, test and review, while I approve every change. I also completed a QA automation internship at AssureSoft.</p>
+      <div class="cta"><a href="#lucky-manager">See Lucky Manager</a><a class="ghost" href="https://github.com/NoemiCalizaya">GitHub</a><a class="ghost" href="https://www.linkedin.com/in/noemi-calizaya-642098406">LinkedIn</a><span>calizayanoemiisabel@gmail.com</span><span>Bolivia · open to Cochabamba on-site</span></div>
     </div>
     <div class="loop">
-      <svg id="loop" viewBox="0 0 560 420" role="img" aria-label="Agentic testing loop: plan, explore, automate, execute, report bug, retest, regression, orchestrated by Claude Code with Playwright MCP"></svg>
-      <div class="cap">The STLC loop my agents run: each stage is a Claude Code skill.</div>
+      <svg id="loop" viewBox="0 0 560 420" role="img" aria-label="Lucky Manager development loop: spec, implement, test, review, docs, my approval and CI, coordinated by a Claude Code orchestrator agent"></svg>
+      <div class="cap">How a Lucky Manager feature gets built: agents do the work, and I approve commits and pull requests.</div>
     </div>
   </div>
 </header>
 
-<section class="band" id="agentic-qa">
+<section class="band" id="lucky-manager">
   <div class="in">
-    <h2>An agentic QA pipeline built with Claude Code</h2>
-    <p style="max-width:70ch;color:var(--mute)">AssureSoft internship, Oct–Dec 2026, on an internal IT asset inventory platform. Each phase of testing became a reusable skill. Subagents run test batches and retests in parallel, and three Playwright MCP servers let the agent explore staging in a real browser.</p>
+    <h2>Lucky Manager: an app built with a team of agents</h2>
+    <p style="max-width:70ch;color:var(--mute)">Management system for an English academy, in development since December 2026. It covers QR enrollment with staff approval, monthly billing, payment receipt review, role-based access and an audit log.</p>
+    <p style="font-weight:700"><a href="https://github.com/NoemiCalizaya/lucky-manager">Code on GitHub ↗</a></p>
     <div class="stats">
-      <div><b>13</b><span>custom Claude Code skills</span></div>
-      <div><b>4</b><span>subagents for exploring, verifying, running tests and retests</span></div>
-      <div><b>3</b><span>Playwright MCP servers in parallel</span></div>
-      <div><b>103</b><span>Playwright specs in TypeScript (80 API, 23 UI)</span></div>
-      <div><b>27</b><span>user-story test plans with ISTQB techniques</span></div>
+      <div><b>4</b><span>Claude Code agents with separate roles</span></div>
+      <div><b>100+</b><span>automated tests with node:test</span></div>
+      <div><b>3</b><span>user roles with their own permissions</span></div>
+      <div><b>CI</b><span>GitHub Actions on every pull request</span></div>
     </div>
     <div class="two">
       <div class="panel">
-        <h3>Release 1.1.0: QA Release Lead</h3>
-        <p style="color:var(--mute);margin-top:6px">The release added multi-country support, Google Sheets sync and role permissions. I scoped testing by production risk:</p>
-        <div class="tiers">
-          <div><b style="color:var(--acc2)">Critical</b>Sheets sync, column mapping, item codes</div>
-          <div><b>High</b>Role permissions, moving items between countries</div>
-          <div><b>Medium</b>Subcategory catalogue per country</div>
-          <div><b style="color:var(--mute)">Deferred</b>Cosmetic and free-text fields</div>
+        <h3>The agent team</h3>
+        <p style="color:var(--mute);margin-top:6px">Each agent has its own instructions, tools and model.</p>
+        <div class="tiers team">
+          <div><b style="color:var(--acc2)">Orchestrator</b><span>Plans the feature, delegates each task and checks the result. It can't write code.</span></div>
+          <div><b>Implementer</b><span>Makes one scoped change and checks its screens in a browser with Playwright MCP.</span></div>
+          <div><b>Tester</b><span>Writes and runs tests. It reports bugs instead of fixing them.</span></div>
+          <div><b>Reviewer</b><span>Reads the change with fresh eyes, starting with payments and data protection. Read-only.</span></div>
         </div>
-        <div class="bars">
-          <div class="bar"><span>Passed</span><i style="width:82%"></i><em>46</em></div>
-          <div class="bar"><span>Data issues</span><i style="width:4%"></i><em>2</em></div>
-          <div class="bar"><span>Blocked</span><i style="width:14%"></i><em>8</em></div>
-        </div>
-        <p><b>Result: 0 product regressions across 12 features → Go.</b> The 2 failures were missing test data, not bugs, and were documented as known debt.</p>
       </div>
       <div class="panel">
-        <h3>Volume test: Google Sheets sync</h3>
-        <p style="color:var(--mute);margin-top:6px">4,000 rows from a deterministic generator, mixing new, changed and invalid rows (12 error types). Measured on the API with Playwright.</p>
-        <div class="bars" id="perf"></div>
-        <p><b>1,920 items synced, 0 failures.</b> Preview time varied 2× between runs, and there was no progress indicator. I recommended optimizing before data volume grows, and restored the staging data afterwards.</p>
+        <h3>Guardrails</h3>
+        <p style="color:var(--mute);margin-top:6px">Rules and habits that keep the agents' work safe and traceable.</p>
+        <div class="tiers team">
+          <div><b>Hooks</b><span>The tester is blocked from writing outside the test folder.</span></div>
+          <div><b>Context</b><span>When a session fills up, a hook drafts a handoff so the next one can continue.</span></div>
+          <div><b>Specs</b><span>Rules and acceptance criteria are written before the code.</span></div>
+          <div><b>Git flow</b><span>One branch per feature and a pull request. Agents never commit or push without my approval.</span></div>
+        </div>
       </div>
     </div>
-    <p class="note" style="margin-top:14px">The code belongs to AssureSoft and is not public. The figures come from my release closure and performance reports.</p>
+    <p style="margin-top:18px"><span class="tag">Claude Code</span><span class="tag">Playwright MCP</span><span class="tag">Node.js 22</span><span class="tag">Express 5</span><span class="tag">SQLite</span><span class="tag">EJS</span><span class="tag">GitHub Actions</span></p>
+  </div>
+</section>
+
+<section class="band" id="qa" style="padding-top:0">
+  <div class="in">
+    <h2>QA automation at AssureSoft</h2>
+    <p style="max-width:70ch;color:var(--mute)">Internship, October to December 2026 (240 hours).</p>
+    <div class="two" style="margin-top:16px">
+      <div class="panel">
+        <h3>What I worked on</h3>
+        <ul class="plain">
+          <li>The full testing life cycle of a web application, from user stories to regression.</li>
+          <li>Automated API and UI tests with Playwright and TypeScript.</li>
+          <li>AI agents with Claude Code to support QA tasks.</li>
+          <li>Quality validation of a release, as QA lead.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>What I learned</h3>
+        <ul class="plain">
+          <li>Prioritizing tests by risk.</li>
+          <li>Designing test cases with ISTQB techniques.</li>
+          <li>Integrating AI agents into a QA process.</li>
+          <li>Communicating results through clear reports.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -165,7 +183,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betwe
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const st=['Plan','Explore','Automate','Execute','Report bug','Retest','Regression'];
+const st=['Spec','Implement','Test','Review','Docs','I approve','CI'];
 const svg=document.getElementById('loop');
 const cx=280,cy=210,r=160;
 let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8ea2d6"/></marker></defs>';
@@ -173,16 +191,13 @@ s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2a3f78" stroke-w
 const pts=st.map((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/st.length;return [cx+r*Math.cos(a),cy+r*Math.sin(a),t]});
 pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];const a1=-Math.PI/2+i*2*Math.PI/st.length+0.3,a2=-Math.PI/2+(i+1)*2*Math.PI/st.length-0.3;
 s+=`<path d="M${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)} A${r} ${r} 0 0 1 ${cx+r*Math.cos(a2)} ${cy+r*Math.sin(a2)}" fill="none" stroke="#8ea2d6" stroke-width="2.5" marker-end="url(#ah)"/>`});
-pts.forEach(([x,y,t],i)=>{const w=t.length*8.6+30;const hot=i===4;
+pts.forEach(([x,y,t],i)=>{const w=t.length*8.6+30;const hot=i===5;
 s+=`<g><rect x="${x-w/2+3}" y="${y-17+4}" width="${w}" height="34" rx="17" fill="#050d22" opacity=".45"/><rect x="${x-w/2}" y="${y-17}" width="${w}" height="34" rx="17" fill="${hot?'#e0115f':'#ffffff'}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-weight="700" font-size="15" fill="${hot?'#fff':'#0b1f4b'}">${esc(t)}</text></g>`});
 s+=`<circle cx="${cx}" cy="${cy}" r="86" fill="#13285e"/><circle cx="${cx}" cy="${cy}" r="86" fill="none" stroke="#3d58a3" stroke-width="1.5"/>`;
-s+=`<text x="${cx}" y="${cy-14}" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-weight="800" font-size="22" fill="#fff">Claude Code</text>`;
-s+=`<text x="${cx}" y="${cy+12}" text-anchor="middle" font-family="Red Hat Text, sans-serif" font-size="14" fill="#c9d4f2">skills · subagents · hooks</text>`;
-s+=`<text x="${cx}" y="${cy+34}" text-anchor="middle" font-family="Red Hat Text, sans-serif" font-size="14" fill="#ff8fb7">Playwright MCP ×3</text>`;
+s+=`<text x="${cx}" y="${cy-14}" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-weight="800" font-size="22" fill="#fff">Orchestrator</text>`;
+s+=`<text x="${cx}" y="${cy+12}" text-anchor="middle" font-family="Red Hat Text, sans-serif" font-size="14" fill="#c9d4f2">Claude Code agents</text>`;
+s+=`<text x="${cx}" y="${cy+34}" text-anchor="middle" font-family="Red Hat Text, sans-serif" font-size="14" fill="#ff8fb7">hooks · Playwright MCP</text>`;
 svg.innerHTML=s;
-
-const perf=[['Preview run 1',27.1],['Preview run 2',53.4],['Preview run 3',56.3],['Preview run 4',41.3],['Preview run 5',26.0],['Full sync',93,1]];
-document.getElementById('perf').innerHTML=perf.map(([l,v,h])=>`<div class="bar"><span>${esc(l)}</span><i class="${h?'hot':''}" style="width:${(v/93*100).toFixed(1)}%"></i><em>${String(v).replace('.0','')} s</em></div>`).join('');
 
 const gh='https://github.com/NoemiCalizaya/';
 const cards=[
@@ -196,7 +211,7 @@ const cards=[
 document.getElementById('cards').innerHTML=cards.map(([t,w,d,tg,ln])=>`<div class="card"><h3>${esc(t)}</h3><div class="where">${esc(w)}</div><p>${esc(d)}</p>${ln.length?`<div class="links">${ln.map(([l,u])=>`<a href="${esc(u)}">${esc(l)} ↗</a>`).join('')}</div>`:''}<div class="tags">${tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>`).join('');
 
 const tl=[
- ['Oct–Dec 2026','QA Automation Intern (Agentic QA), AssureSoft Bolivia','240 hours. Agentic STLC pipeline, QA Release Lead for v1.1.0, volume testing.'],
+ ['Oct–Dec 2026','QA Automation Intern, AssureSoft Bolivia','240 hours. Full testing life cycle, API and UI automation with Playwright, AI agents applied to QA.'],
  ['Feb–May 2025','QA Tester & Backend Developer, Banco BISA','BISA Developer School: Spring Boot microservices, test automation, SQL data validation on DB2 and SQL Server.'],
  ['Mar–Aug 2023','Software Development Intern, Gobierno Autónomo Departamental de Potosí','Django web system and process automation.'],
  ['Mar–Jul 2023','Teaching Assistant, Programming Techniques II (Java), UATF','Java OOP, lambdas and Streams; mentored students.']
@@ -204,10 +219,10 @@ const tl=[
 document.getElementById('tl').innerHTML=tl.map(([d,r,x])=>`<div><span>${esc(d)}</span><div><b>${esc(r)}</b><br><span>${esc(x)}</span></div></div>`).join('');
 
 const sk=[
- ['AI-assisted development',['Claude Code','Custom skills','Subagents','Hooks','MCP servers','Playwright MCP']],
- ['Languages & frameworks',['TypeScript','JavaScript','Node.js','Java','Spring Boot','C#','ASP.NET Core','Python','Django','React','Angular','Tailwind CSS']],
+ ['AI-assisted development',['Claude Code','Subagents','Agent orchestration','Custom skills','Hooks','MCP servers','Playwright MCP','Spec-driven development']],
+ ['Languages & frameworks',['TypeScript','JavaScript','Node.js','Express','Java','Spring Boot','C#','ASP.NET Core','Python','Django','React','Angular','Tailwind CSS']],
  ['Testing',['Playwright Test','Vitest','React Testing Library','Postman / Newman','Selenium','Katalon','Appium','JMeter','ISTQB test design']],
- ['Data & tools',['MySQL','PostgreSQL','SQL Server','DB2','MongoDB','Git','GitHub','Docker','Scrum']]
+ ['Data & tools',['MySQL','PostgreSQL','SQL Server','DB2','SQLite','MongoDB','Git','GitHub','GitHub Actions','Docker','Scrum']]
 ];
 document.getElementById('sk').innerHTML=sk.map(([h,l])=>`<div><h3 style="font-size:18px;margin-bottom:10px">${esc(h)}</h3>${l.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`).join('');
 }
