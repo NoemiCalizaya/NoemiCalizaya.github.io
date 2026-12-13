@@ -55,12 +55,12 @@ header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap
 .card .where{font-size:14px;color:var(--mute);margin:4px 0 10px}
 .card .tags{margin-top:auto;padding-top:8px}
 .tl{margin-top:16px}
-.tl div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.tl>div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
 .tl span{color:var(--mute);font-size:14px}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:16px}
 footer{background:var(--band);color:#dfe6f7}
 footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
-@media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}.tl>div{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head>
 <body>
@@ -127,9 +127,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betwe
       <div class="panel">
         <h3>What I worked on</h3>
         <ul class="plain">
-          <li>The full testing life cycle of a web application, from user stories to regression.</li>
+          <li>Claude Code skills I implemented for the Software Testing Life Cycle (STLC), from planning to regression.</li>
           <li>Automated API and UI tests with Playwright and TypeScript.</li>
-          <li>AI agents with Claude Code to support QA tasks.</li>
           <li>Quality validation of a release, as QA lead.</li>
         </ul>
       </div>
@@ -137,9 +136,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betwe
         <h3>What I learned</h3>
         <ul class="plain">
           <li>Prioritizing tests by risk.</li>
-          <li>Designing test cases with ISTQB techniques.</li>
-          <li>Integrating AI agents into a QA process.</li>
-          <li>Communicating results through clear reports.</li>
+          <li>Applying ISTQB test design techniques.</li>
+          <li>Integrating AI into a QA process.</li>
         </ul>
       </div>
     </div>
