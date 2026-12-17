@@ -57,6 +57,12 @@ header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap
 .tl{margin-top:16px}
 .tl>div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
 .tl span{color:var(--mute);font-size:14px}
+.stlc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:14px;counter-reset:ph}
+.ph{border:1.5px solid var(--line);border-radius:10px;padding:16px 18px;position:relative}
+.ph .n{font-family:"Red Hat Display";font-weight:800;font-size:13px;color:var(--acc2);letter-spacing:.06em;text-transform:uppercase}
+.ph h4{font-family:"Red Hat Display";font-size:18px;margin:2px 0 6px}
+.ph p{font-size:15px;color:var(--mute);margin:0 0 8px}
+.ph code{font:500 13px/1 ui-monospace,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:3px 7px;display:inline-block;margin:0 4px 4px 0}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:16px}
 footer{background:var(--band);color:#dfe6f7}
 footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
@@ -72,8 +78,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betwe
     <div>
       <h1>Noemi Isabel Calizaya Uño</h1>
       <div class="role">Systems Engineer · AI-agent development · QA automation · Backend (Java, Node.js, Python)</div>
-      <p class="lead">I build software with teams of AI agents and check it like a tester. My latest project, Lucky Manager, is developed with four Claude Code agents that plan, implement, test and review, while I approve every change. I also completed a QA automation internship at AssureSoft.</p>
-      <div class="cta"><a href="#lucky-manager">See Lucky Manager</a><a class="ghost" href="https://github.com/NoemiCalizaya">GitHub</a><a class="ghost" href="https://www.linkedin.com/in/noemi-calizaya-642098406">LinkedIn</a><span>calizayanoemiisabel@gmail.com</span><span>Bolivia · open to Cochabamba on-site</span></div>
+      <p class="lead">I build software with teams of AI agents and check it like a tester. My latest project, Lucky Manager, is developed with four Claude Code agents that plan, implement, test and review, while I approve every change. At AssureSoft I covered the whole testing life cycle with Claude Code skills and agents I built.</p>
+      <div class="cta"><a href="#lucky-manager">See Lucky Manager</a><a class="ghost" href="https://github.com/NoemiCalizaya">GitHub</a><a class="ghost" href="https://www.linkedin.com/in/noemi-calizaya-642098406">LinkedIn</a><span>calizayanoemiisabel@gmail.com</span><span>Cochabamba, Bolivia · open to relocation</span></div>
     </div>
     <div class="loop">
       <svg id="loop" viewBox="0 0 560 420" role="img" aria-label="Lucky Manager development loop: spec, implement, test, review, docs, my approval and CI, coordinated by a Claude Code orchestrator agent"></svg>
@@ -121,26 +127,57 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betwe
 
 <section class="band" id="qa" style="padding-top:0">
   <div class="in">
-    <h2>QA automation at AssureSoft</h2>
-    <p style="max-width:70ch;color:var(--mute)">Internship, October to December 2026 (240 hours).</p>
-    <div class="two" style="margin-top:16px">
+    <h2>QA automation at AssureSoft: the whole STLC with AI</h2>
+    <p style="max-width:74ch;color:var(--mute)">Internship, October to December 2026 (240 hours). I tested a business web application with bulk data imports. I covered the full Software Testing Life Cycle with Claude Code skills and agents I built myself, and I approved every result.</p>
+    <div class="stats">
+      <div><b>13</b><span>Claude Code skills, one per STLC task</span></div>
+      <div><b>4</b><span>agents that run suites and retests in parallel</span></div>
+      <div><b>9</b><span>testing phases, from planning to release closure</span></div>
+      <div><b>QA lead</b><span>for the validation of a release</span></div>
+    </div>
+    <h3>The testing life cycle, phase by phase</h3>
+    <p style="color:var(--mute);margin-top:6px">Each phase has its own skill, so every user story goes through the same steps and leaves the same evidence.</p>
+    <div class="stlc" id="stlc"></div>
+    <div class="two" style="margin-top:20px">
       <div class="panel">
-        <h3>What I worked on</h3>
+        <h3>The agents</h3>
+        <p style="color:var(--mute);margin-top:6px">Subagents keep long runs out of the main conversation and report back in a few lines.</p>
+        <div class="tiers team">
+          <div><b style="color:var(--acc2)">Suite runner</b><span>Runs the test suite of one module from start to end and returns only the summary, so several modules can run in batch.</span></div>
+          <div><b>Retester</b><span>Retests one bug after its fix and returns the verdict: closed, reopened or new bug.</span></div>
+          <div><b>Explorer</b><span>Finds where something lives in the code (files, routes, usages) before a test is written. Read-only.</span></div>
+          <div><b>Verifier</b><span>Runs typecheck, lint, build or unit tests and returns only the relevant errors.</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Highlight: volume testing</h3>
         <ul class="plain">
-          <li>Claude Code skills I implemented for the Software Testing Life Cycle (STLC), from planning to regression.</li>
-          <li>Automated API and UI tests with Playwright and TypeScript.</li>
-          <li>Quality validation of a release, as QA lead.</li>
+          <li>Generated a large data set mixing new records, modified records and 12 kinds of invalid data, each with its expected result.</li>
+          <li>Loaded it through the bulk import flow and measured response times.</li>
+          <li>Checked that the validations rejected the invalid data, and reported a test-environment data issue that blocked valid records.</li>
+          <li>Verified the database with SQL before and after the load, then restored the environment.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two" style="margin-top:20px">
+      <div class="panel">
+        <h3>Release validation, as QA lead</h3>
+        <ul class="plain">
+          <li>Chose the scope by production risk and kept a coverage map from user story to test case to defect.</li>
+          <li>Ran the automated regression suite with Playwright and confirmed that nothing that already worked was broken.</li>
+          <li>Wrote the closing report recommending the release.</li>
         </ul>
       </div>
       <div class="panel">
         <h3>What I learned</h3>
         <ul class="plain">
-          <li>Prioritizing tests by risk.</li>
-          <li>Applying ISTQB test design techniques.</li>
-          <li>Integrating AI into a QA process.</li>
+          <li>Prioritizing tests by risk, and testing early (shift-left).</li>
+          <li>Applying ISTQB test design techniques and writing scenarios in Gherkin.</li>
+          <li>Integrating AI into a QA process while keeping a person in charge of every decision.</li>
         </ul>
       </div>
     </div>
+    <p style="margin-top:18px"><span class="tag">Claude Code</span><span class="tag">Playwright MCP</span><span class="tag">Playwright Test</span><span class="tag">playwright-bdd</span><span class="tag">TypeScript</span><span class="tag">Gherkin</span><span class="tag">SQL</span><span class="tag">Trello</span><span class="tag">Excel</span></p>
   </div>
 </section>
 
@@ -170,7 +207,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betwe
   <div class="in">
     <div>
       <h2 style="color:#fff">Let's talk</h2>
-      <p>calizayanoemiisabel@gmail.com · Potosí, Bolivia</p>
+      <p>calizayanoemiisabel@gmail.com · Cochabamba, Bolivia</p>
       <p><a href="https://github.com/NoemiCalizaya" style="color:#fff">GitHub</a> · <a href="https://www.linkedin.com/in/noemi-calizaya-642098406" style="color:#fff">LinkedIn</a></p>
     </div>
     <p style="max-width:44ch">B.Sc. Systems Engineering, Universidad Autónoma Tomás Frías. Spanish native, English intermediate.</p>
@@ -197,6 +234,19 @@ s+=`<text x="${cx}" y="${cy+12}" text-anchor="middle" font-family="Red Hat Text,
 s+=`<text x="${cx}" y="${cy+34}" text-anchor="middle" font-family="Red Hat Text, sans-serif" font-size="14" fill="#ff8fb7">hooks · Playwright MCP</text>`;
 svg.innerHTML=s;
 
+const ph=[
+ ['Plan (shift-left)',['qa-test-planner'],'Reviews each user story before development, finds ambiguities for the PO, analyzes risk and designs a minimal, traceable test plan with ISTQB techniques and Gherkin scenarios.'],
+ ['Refine the plan',['qa-plan-refine'],'Compares the plan with what development actually delivered: merged pull requests, their comments and the notes developers leave.'],
+ ['Explore the app',['explore-app'],'Walks the app in a real browser with Playwright MCP and records real selectors, API calls, UI states and findings before any spec is written.'],
+ ['Design tests and data',['gen-testcases','qa-test-data','test-data-sheets','qa-test-users'],'Turns Gherkin into Playwright specs for API and web, generates test data (including spreadsheet variants) and prepares test users for each permission profile.'],
+ ['Review the pull request',['review-pr'],'Before merge, checks that the agreed scenarios are implemented with playwright-bdd and that the CI checks are green.'],
+ ['Execute',['run-tests'],'Runs a module suite with Playwright, records the results in Excel and stores reports and evidence in a folder per run.'],
+ ['Report defects',['report-bug'],'Writes each bug with steps, severity and evidence, and registers it in the defect sheet and as a Trello card.'],
+ ['Retest and regression',['retest','regression-suite'],'After a fix, reruns the failed case plus a minimal regression, decides whether the bug closes or reopens, and keeps the suite of critical cases up to date.'],
+ ['Release and closure',['qa-release-lead'],'Leads the validation of a release: scope map, data pre-check, smoke test, defect follow-up and a closing report with a go/no-go recommendation.']
+];
+document.getElementById('stlc').innerHTML=ph.map(([t,k,d],i)=>`<div class="ph"><div class="n">Phase ${i+1}</div><h4>${esc(t)}</h4><p>${esc(d)}</p><div>${k.map(x=>`<code>${esc(x)}</code>`).join('')}</div></div>`).join('');
+
 const gh='https://github.com/NoemiCalizaya/';
 const cards=[
  ['Bolivia weather app','Personal project, 2026','7-day forecast and current weather for the 9 departmental capitals of Bolivia, from the Open-Meteo API. Unit tests with Vitest and React Testing Library; deployed on Vercel.',['React 19','TypeScript','Vite','Tailwind CSS','Vitest'],[['Code',gh+'weather_webApp']]],
@@ -209,7 +259,7 @@ const cards=[
 document.getElementById('cards').innerHTML=cards.map(([t,w,d,tg,ln])=>`<div class="card"><h3>${esc(t)}</h3><div class="where">${esc(w)}</div><p>${esc(d)}</p>${ln.length?`<div class="links">${ln.map(([l,u])=>`<a href="${esc(u)}">${esc(l)} ↗</a>`).join('')}</div>`:''}<div class="tags">${tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>`).join('');
 
 const tl=[
- ['Oct–Dec 2026','QA Automation Intern, AssureSoft Bolivia','240 hours. Full testing life cycle, API and UI automation with Playwright, AI agents applied to QA.'],
+ ['Oct–Dec 2026','QA Automation Intern, AssureSoft Bolivia','240 hours. Full testing life cycle with 13 Claude Code skills and 4 agents; functional, integration, regression and volume testing; API and UI automation with Playwright; SQL data checks; defect tracking in Trello; QA lead for a release.'],
  ['Feb–May 2025','QA Tester & Backend Developer, Banco BISA','BISA Developer School: Spring Boot microservices, test automation, SQL data validation on DB2 and SQL Server.'],
  ['Mar–Aug 2023','Software Development Intern, Gobierno Autónomo Departamental de Potosí','Django web system and process automation.'],
  ['Mar–Jul 2023','Teaching Assistant, Programming Techniques II (Java), UATF','Java OOP, lambdas and Streams; mentored students.']
@@ -219,7 +269,7 @@ document.getElementById('tl').innerHTML=tl.map(([d,r,x])=>`<div><span>${esc(d)}<
 const sk=[
  ['AI-assisted development',['Claude Code','Subagents','Agent orchestration','Custom skills','Hooks','MCP servers','Playwright MCP','Spec-driven development']],
  ['Languages & frameworks',['TypeScript','JavaScript','Node.js','Express','Java','Spring Boot','C#','ASP.NET Core','Python','Django','React','Angular','Tailwind CSS']],
- ['Testing',['Playwright Test','Vitest','React Testing Library','Postman / Newman','Selenium','Katalon','Appium','JMeter','ISTQB test design']],
+ ['Testing',['Playwright Test','Vitest','React Testing Library','Postman / Newman','Selenium','Katalon','Appium','JMeter','playwright-bdd','Gherkin / BDD','ISTQB test design','Volume testing','Trello (defects)']],
  ['Data & tools',['MySQL','PostgreSQL','SQL Server','DB2','SQLite','MongoDB','Git','GitHub','GitHub Actions','Docker','Scrum']]
 ];
 document.getElementById('sk').innerHTML=sk.map(([h,l])=>`<div><h3 style="font-size:18px;margin-bottom:10px">${esc(h)}</h3>${l.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`).join('');
